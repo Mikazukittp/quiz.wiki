@@ -1,5 +1,39 @@
 #API
 
+##User
+###properties
+|property|type|description|default|
+|--------|----|-----------|-------|
+|id  |int |number of user |required|
+|name|string|user name|null|
+|email|string|user email|null|
+
+###APIs
+####(get) /api/event/number/:number
+get event object specified its number
+
+**return** _Event_ question
+
+####(get) /api/user/number/:number/name
+get name of user specified by number
+
+**return** _String_ user name
+
+####(post) /api/user/number/:number/name
+set name to user specified by number
+
+**param** _String_ name: name
+
+####(get) /api/user/number/:number/email
+get email of user specified by number
+
+**return** _String_ user email
+
+####(post) /api/user/number/:number/email
+set email to event specified by number
+
+**param** _string_ email: email
+
 ##Event
 ###properties
 |property|type|description|default|
