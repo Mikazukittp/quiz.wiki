@@ -33,7 +33,7 @@ get points to question specified by number
 
 **return** _Integer_ points
 
-####(post) /api/question/number/:number/point/:point
+####(post) /api/question/number/:number/point/
 set points to question specified by number
 
 **param** _Integer_ points: points 
