@@ -7,6 +7,7 @@
 |--------|----|-----------|-------|
 |number  |int |number of questions |required|
 |sentence|string|question sentence|null|
+|point|int|points of questions|null|
 
 ###APIs
 ####(get) /api/question/number/:number
@@ -25,4 +26,10 @@ get question sentence of question specified by number
 set question sentence to question specified by number
 
 **param** _String_ sentence: sentence 
+
+
+####(post) /api/question/number/:number/point/:point
+set points to question specified by number
+
+**param** _Integer_ points: points 
 
