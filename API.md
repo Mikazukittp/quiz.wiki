@@ -28,6 +28,11 @@ set question sentence to question specified by number
 **param** _String_ sentence: sentence 
 
 
+####(post) /api/question/number/:number/point/
+get points to question specified by number
+
+**return** _Integer_ points
+
 ####(post) /api/question/number/:number/point/:point
 set points to question specified by number
 
