@@ -100,7 +100,10 @@ set points to question specified by number
 
 **param** _Integer_ points: points 
 
+####(get) /api/question/number/:number/answer/
+get answer numbers for question specified by number
 
+**param** _Array(Integer)_ answer_number 
 
 ## Answer
 ### properties
@@ -109,5 +112,22 @@ set points to question specified by number
 |number|int |number of answer |required|
 |question_number|int|number of corresponding question|required|
 |sentence|string|answer sentence|null|
-|point|int|points of questions|null|
 |flag|boolean|correct = TRUE, wrong = FALSE|null|
+
+###APIs
+####(get) /api/answer/number/:number
+get answer object specified by its number
+
+**return** _Answer_ answer
+
+
+####(get) /api/answer/number/:number/sentence
+get answer sentence of question specified by number
+
+**return** _String_ answer sentence
+
+
+####(post) /api/answer/number/:number/sentence
+set answer sentence to answer specified by number
+
+**param** _String_ sentence: sentence 
