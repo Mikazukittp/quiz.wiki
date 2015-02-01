@@ -34,6 +34,11 @@ set email to event specified by number
 
 **param** _string_ email: email
 
+####(post) /api/user/number/:number/password
+set password to event specified by number
+
+**param** _string_ password: encrypted_password
+
 ##Event
 ###properties
 |property|type|description|default|
