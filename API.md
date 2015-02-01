@@ -7,6 +7,7 @@
 |id  |int |number of user |required|
 |name|string|user name|null|
 |email|string|user email|null|
+|password|string|encrypted password|null|
 
 ###APIs
 ####(get) /api/event/number/:number
@@ -118,6 +119,7 @@ get answer numbers for question specified by number
 |question_number|int|number of corresponding question|required|
 |sentence|string|answer sentence|null|
 |flag|boolean|correct = TRUE, wrong = FALSE|null|
+|number|integer|answer number|null|
 
 ###APIs
 ####(get) /api/answer/number/:number
