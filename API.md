@@ -100,3 +100,14 @@ set points to question specified by number
 
 **param** _Integer_ points: points 
 
+
+
+## Answer
+### properties
+|property|type|description|default|
+|--------|----|-----------|-------|
+|number|int |number of answer |required|
+|question_number|int|number of corresponding question|required|
+|sentence|string|answer sentence|null|
+|point|int|points of questions|null|
+|flag|boolean|correct = TRUE, wrong = FALSE|null|
