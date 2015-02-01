@@ -138,3 +138,14 @@ get answer sentence of question specified by number
 set answer sentence to answer specified by number
 
 **param** _String_ sentence: sentence 
+
+####(get) /api/answer/number/:number/number
+get answer sentence of question specified by number
+
+**return** _String_ answer number
+
+
+####(post) /api/answer/number/:number/number
+set answer sentence to answer specified by number
+
+**param** _String_ number: number
