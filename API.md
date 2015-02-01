@@ -103,7 +103,7 @@ set points to question specified by number
 ####(get) /api/question/number/:number/answer/
 get answer numbers for question specified by number
 
-**param** _Array(Integer)_ answer_number 
+**param** _Integer Array_ answer_number 
 
 ## Answer
 ### properties
