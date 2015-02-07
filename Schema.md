@@ -10,8 +10,8 @@
 |id  |int |number of user |10|true|i++|
 |name|string|user name|50|true|null|
 |email|string|user email|50|true|null|
-|encrypted_password|string|encrypted password|256|true|null|
-|reset_password_token|string|token when user reset password|256|false|null|
+|encrypted_password|string|encrypted password|1000|true|null|
+|reset_password_token|string|token when user reset password|1000|false|null|
 |reset_password_sent_at|date|date of reset password sent||false|null|
 |remember_created_at|date|unknown||false|null|
 |sign_in_count|integer|count of sign in|5|true|0|
@@ -29,14 +29,104 @@
 ###properties
 |property|type|description|length|not_null|default|
 |--------|----|-----------|------|--------|-------|
-|id  |int |number of user |10|true|i++|
+|id  |int |number of event |10|true|i++|
 |name|string|event name|50|true|null|
 |admin_user_id|integer|foreign key of admin user table|10|true|null|
 |event_date|date|date event will be held||true|null|
 |limit_date|date|limit date admin user can use service||true|null|
 |course_id|integer|foreign key of course table|10|true|null|
 |limit_time_for_answer|integer|limit time for answer|5|true|60|
-|url|string|url answerer access |256|true|null|
+|url|string|url answerer access |1000|true|null|
 |is_delete|boolean|for logical delete||true|false|
+|create_at|date|create_at||false|null|
+|update_at|date|create_at||false|null|
+
+## question
+イベントごとの質問のテーブル
+
+###properties
+|property|type|description|length|not_null|default|
+|--------|----|-----------|------|--------|-------|
+|id  |int |number of question |10|true|i++|
+|event_id|integer|foreign key of event table|10|true|null|
+|sentence|string|sentence of question|200|true|null|
+|points|integer|points of the question|5|true|1|
+|type_id|integer|foreign key of question type table|10|true|null|
+|is_delete|boolean|for logical delete||true|false|
+|create_at|date|create_at||false|null|
+|update_at|date|create_at||false|null|
+
+## question_type
+質問のタイプのマスタテーブル
+
+###properties
+|property|type|description|length|not_null|default|
+|--------|----|-----------|------|--------|-------|
+|id  |int |number of question_type |10|true|i++|
+|name|string|name of question type|100|true|null|
+|create_at|date|create_at||false|null|
+|update_at|date|create_at||false|null|
+
+## four_answers
+イベントごとの質問のテーブル
+
+###properties
+|property|type|description|length|not_null|default|
+|--------|----|-----------|------|--------|-------|
+|id  |int |number of question |10|true|i++|
+|question_id|integer|foreign key of question table|10|true|null|
+|sentence|string|sentence of answer|200|true|null|
+|correct_flag|boolean|is correct or not||true|false|
+|choise_number|integer|number of display order|1|true|null|
+|answered_times|integer|times the answer was sellected|3|true|null|
+|image_url|string|url of answer image|1000|false|null|
+|thumbnail_image_url|url of answer thumbnail image|1000|false|null|
+|is_delete|boolean|for logical delete||true|false|
+|create_at|date|create_at||false|null|
+|update_at|date|create_at||false|null|
+
+
+## course
+コースのマスタデータ
+
+###properties
+|property|type|description|length|not_null|default|
+|--------|----|-----------|------|--------|-------|
+|id  |int |number of course|10|true|i++|
+|name|integer|name of course|10|true|null|
+|max_answerer|integer|limit number of answerers|5|true|null|
+|max_question|integer|limit number of questions|5|true|null|
+|price|integer|price of course|10|true|null|
+|create_at|date|create_at||false|null|
+|update_at|date|create_at||false|null|
+
+
+## answer_user
+当日の解答者のデータを保存しておくテーブル
+
+###properties
+|property|type|description|length|not_null|default|
+|--------|----|-----------|------|--------|-------|
+|id|int |number of answer user|10|true|i++|
+|event_id|foreign key of event table|10|true|null|
+|name|integer|name of answer user|10|true|null|
+|total_points|integer|total points for each user|10|true|null|
+|total_times_answer_correctly|integer|total times answer correctly|10|true|null|
+|total_answer_time|integer|total time spent for answer|10|true|null|
+|create_at|date|create_at||false|null|
+|update_at|date|create_at||false|null|
+
+
+## answerer_the_question
+問題ごとの解答者の一覧
+
+###properties
+|property|type|description|length|not_null|default|
+|--------|----|-----------|------|--------|-------|
+|id|int |number of answerer the question|10|true|i++|
+|question_id|foreign key of question table|10|true|null|
+|answer_user_id|foreign key of answer user table|10|true|null|
+|answer_time|integer|time spent for answer the question|10|true|null|
+|is_correct|boolean|is correct or not||true|false|
 |create_at|date|create_at||false|null|
 |update_at|date|create_at||false|null|
