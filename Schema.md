@@ -31,16 +31,12 @@
 |--------|----|-----------|------|--------|-------|
 |id  |int |number of user |10|true|i++|
 |name|string|event name|50|true|null|
-|admin_user_id|integer|number of admin user id|10|true|null|
+|admin_user_id|integer|foreign key of admin user table|10|true|null|
 |event_date|date|date event will be held||true|null|
 |limit_date|date|limit date admin user can use service||true|null|
-|reset_password_sent_at|date|date of reset password sent||false|null|
-|remember_created_at|date|unknown||false|null|
-|sign_in_count|integer|count of sign in|5|true|0|
-|current_sign_in_at|date|current_sign_in_at||false|null|
-|last_sign_in_at|date|current_sign_in_at||false|null|
-|current_sign_in_ip|string|current_sign_in_ip||false|null|
-|last_sign_in_ip|string|last_sign_in_ip||false|null|
+|course_id|integer|foreign key of course table|10|true|null|
+|limit_time_for_answer|integer|limit time for answer|5|true|60|
+|url|string|url answerer access |256|true|null|
 |is_delete|boolean|for logical delete||true|false|
 |create_at|date|create_at||false|null|
 |update_at|date|create_at||false|null|
