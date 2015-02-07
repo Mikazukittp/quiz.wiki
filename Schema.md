@@ -4,6 +4,9 @@
 
 ログイン周りの記述を生成するgem、deviseで自動生成されたUserテーブルを参考
 
+###relationship
+####has_many :event
+
 ###properties
 |property|type|description|length|not_null|default|
 |--------|----|-----------|------|--------|-------|
@@ -26,6 +29,10 @@
 ## event
 管理者が管理するイベントのテーブル
 
+###relationship
+####has_many :question
+####has_many :answer_user
+
 ###properties
 |property|type|description|length|not_null|default|
 |--------|----|-----------|------|--------|-------|
@@ -43,6 +50,11 @@
 
 ## question
 イベントごとの質問のテーブル
+
+###relationship
+####has_many :four_answers
+####has_one :question_type
+####has_many :answerer_the_question
 
 ###properties
 |property|type|description|length|not_null|default|
