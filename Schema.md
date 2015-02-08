@@ -52,7 +52,7 @@
 イベントごとの質問のテーブル
 
 ###relationship
-#####has_many :four_answers
+#####has_many :choices
 #####has_one :question_type
 #####has_many :answerer_the_question
 
@@ -80,7 +80,7 @@
 |create_at|date|create_at||false|null|
 |update_at|date|create_at||false|null|
 
-## four_answers
+## choices
 イベントごとの質問のテーブル
 
 ###properties
