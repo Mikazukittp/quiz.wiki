@@ -42,7 +42,7 @@
 |event_date|date|date event will be held||true|null|
 |limit_date|date|limit date admin user can use service||true|null|
 |course_id|integer|foreign key of course table|10|true|null|
-|limit_time_for_answer|integer|limit time for answer|5|true|60|
+|time_limit|integer|time limit for answering question|5|true|60|
 |url|string|url answerer access |1000|true|null|
 |is_delete|boolean|for logical delete||true|false|
 |create_at|date|create_at||false|null|
@@ -63,7 +63,7 @@
 |event_id|integer|foreign key of event table|10|true|null|
 |question number|integer|number of question|5|true|1|
 |sentence|string|sentence of question|200|true|null|
-|points|integer|points of the question|5|true|1|
+|points|integer|points of question|5|true|1|
 |type_id|integer|foreign key of question type table|10|true|null|
 |is_delete|boolean|for logical delete||true|false|
 |create_at|date|create_at||false|null|
@@ -80,7 +80,7 @@
 |create_at|date|create_at||false|null|
 |update_at|date|create_at||false|null|
 
-## choices
+## choice
 イベントごとの質問のテーブル
 
 ###properties
@@ -90,8 +90,8 @@
 |question_id|integer|foreign key of question table|10|true|null|
 |sentence|string|sentence of answer|200|true|null|
 |correct_flag|boolean|is correct or not||true|false|
-|choise_number|integer|number of display order|1|true|null|
-|answered_times|integer|times the answer was sellected|3|true|null|
+|choice_number|integer|number of display order|1|true|null|
+|answered_times|integer|times the answer was selected|3|true|null|
 |image_url|string|url of answer image|1000|false|null|
 |thumbnail_image_url|url of answer thumbnail image|1000|false|null|
 |is_delete|boolean|for logical delete||true|false|
