@@ -38,13 +38,13 @@ get events of user specified by its id
 #### (post) /api/user/login
 check email and password, and verify
 
-**params** _String_ email, _String_ password
+**params** _String_ email, _String_ password  
 **return** _Boolean_ log\_in\_flag
 
 ####(put) /api/user/:id/password
 change user's password a new one after verifying the old one
 
-**params** _String_ password
+**params** _String_ password  
 **return** _Boolean_ changed_flag
 
 
