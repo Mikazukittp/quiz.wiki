@@ -2,51 +2,60 @@
 
 ##User
 ###properties
-|property|type|description|default|
-|--------|----|-----------|-------|
-|id  |int |number of user |required|
-|name|string|user name|null|
-|email|string|user email|null|
-|password|string|encrypted password|null|
+| property |  type  |    description     | default  |
+|----------|--------|--------------------|----------|
+| id       | int    | number of user     | required |
+| name     | string | user name          | null     |
+| email    | string | user email         | null     |
+| password | string | encrypted password | null     |
 
 ###APIs
-####(get) /api/event/number/:number
-get event object specified its number
+####(get) /api/user/:id
+get user specified by its id
 
-**return** _Event_ question
+**return** _User_ user
 
-####(get) /api/user/number/:number/name
-get name of user specified by number
+####(post) /api/user/
+set name and email to a new user
 
-**return** _String_ user name
+**params** _String_ name, _String_ email
 
-####(post) /api/user/number/:number/name
-set name to user specified by number
-
-**param** _String_ name: name
-
-####(get) /api/user/number/:number/email
-get email of user specified by number
+####(put) /api/user/:id
+update name and email of user specified by its id
 
 **return** _String_ user email
 
-####(post) /api/user/number/:number/email
-set email to event specified by number
+####(delete) /api/user/:id
+delete user specified by its id
 
-**param** _string_ email: email
+**return** NULL
 
-####(post) /api/user/number/:number/password
-set password to event specified by number
+####(get) /api/user/:id/events
+get events of user specified by its id
 
-**param** _string_ password: encrypted_password
+**return** _Event Array_ events
+
+#### (post) /api/user/login
+check email and password, and verify
+
+**params** _String_ email, _String_ password
+**return** _Boolean_ log\_in\_flag
+
+####(put) /api/user/:id/password
+change user's password a new one after verifying the old one
+
+**params** _String_ password
+**return** _Boolean_ changed_flag
+
+
 
 ##Event
 ###properties
-|property|type|description|default|
-|--------|----|-----------|-------|
-|number  |int |number of event |required|
-|name|string|event name|null|
-|course_id|int|course_id of event|null|
+|  property |  type  |    description     | default  |
+|-----------|--------|--------------------|----------|
+| number    | int    | number of event    | required |
+| name      | string | event name         | null     |
+| course_id | int    | course_id of event | null     |
 
 ###APIs
 ####(get) /api/event/number/:number
@@ -71,11 +80,11 @@ set course_id to event specified by number
 
 ##Question
 ###properties
-|property|type|description|default|
-|--------|----|-----------|-------|
-|number  |int |number of questions |required|
-|sentence|string|question sentence|null|
-|point|int|points of questions|null|
+| property |  type  |     description     | default  |
+|----------|--------|---------------------|----------|
+| number   | int    | number of questions | required |
+| sentence | string | question sentence   | null     |
+| point    | int    | points of questions | null     |
 
 ###APIs
 ####(get) /api/question/number/:number
@@ -113,13 +122,13 @@ get answer numbers for question specified by number
 
 ## Answer
 ### properties
-|property|type|description|default|
-|--------|----|-----------|-------|
-|number|int |number of answer |required|
-|question_number|int|number of corresponding question|required|
-|sentence|string|answer sentence|null|
-|flag|boolean|correct = TRUE, wrong = FALSE|null|
-|number|integer|answer number|null|
+|     property    |   type  |           description            | default  |
+|-----------------|---------|----------------------------------|----------|
+| number          | int     | number of answer                 | required |
+| question_number | int     | number of corresponding question | required |
+| sentence        | string  | answer sentence                  | null     |
+| flag            | boolean | correct = TRUE, wrong = FALSE    | null     |
+| number          | integer | answer number                    | null     |
 
 ###APIs
 ####(get) /api/answer/number/:number
