@@ -32,7 +32,7 @@
 ###relationship
 #####has_many :questions
 #####has_many :answer_users
-#####has_one  :payments
+#####has_many  :payments
 
 ###properties
 |property|type|description|length|not_null|default|
@@ -158,7 +158,6 @@
 |date|date|date payment has finished||false|null|
 |limit_date|date|limit date of payment||true|null|
 |amount|integer|payment amount|10|false|null|
-|additional_amount|integer|additional amount of payment|10|false|null|
 |is_delete|boolean|for logical delete||true|false|
 |create_at|date|create_at||false|null|
 |update_at|date|create_at||false|null|
