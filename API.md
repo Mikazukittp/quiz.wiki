@@ -2,12 +2,12 @@
 
 ##User
 ###properties
-| property |  type  |    description     | default  |
-|----------|--------|--------------------|----------|
-| id       | int    | number of user     | required |
-| name     | string | user name          | null     |
-| email    | string | user email         | null     |
-| password | string | encrypted password | null     |
+| property |  type  |    description     | default |
+|----------|--------|--------------------|---------|
+| id       | int    | number of user     | i++     |
+| name     | string | user name          | null    |
+| email    | string | user email         | null    |
+| password | string | encrypted password | null    |
 
 ###APIs
 ####(get) /api/user/:id
@@ -45,17 +45,22 @@ check email and password, and verify
 change user's password a new one after verifying the old one
 
 **params** _String_ password  
-**return** _Boolean_ changed_flag
+**return** _Boolean_ changed\_flag
 
 
 
-##Event
+## Events
 ###properties
-|  property |  type  |    description     | default  |
-|-----------|--------|--------------------|----------|
-| number    | int    | number of event    | required |
-| name      | string | event name         | null     |
-| course_id | int    | course_id of event | null     |
+|     property    |   type  |              description              | default |
+|-----------------|---------|---------------------------------------|---------|
+| id              | int     | event id                              | i++     |
+| name            | string  | event name                            | null    |
+| admin\_user\_id | integer | foreign key of admin user table       | null    |
+| event_date      | date    | date event will be held               | null    |
+| limit_date      | date    | limit date admin user can use service | null    |
+| course_id       | integer | foreign key of course table           | null    |
+| time_limit      | integer | limit time for answer                 | 60      |
+| url             | string  | url answerer access                   | null    |
 
 ###APIs
 ####(get) /api/event/number/:number
