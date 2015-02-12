@@ -5,7 +5,7 @@
 ログイン周りの記述を生成するgem、deviseで自動生成されたUserテーブルを参考
 
 ###relationship
-#####has_many :event
+#####has_many :events
 
 ###properties
 |property|type|description|length|not_null|default|
@@ -30,8 +30,9 @@
 管理者が管理するイベントのテーブル
 
 ###relationship
-#####has_many :question
-#####has_many :answer_user
+#####has_many :questions
+#####has_many :answer_users
+#####has_one  :payments
 
 ###properties
 |property|type|description|length|not_null|default|
@@ -53,8 +54,8 @@
 
 ###relationship
 #####has_many :choices
-#####has_one :question_type
-#####has_many :answerer_the_question
+#####has_one :question_types
+#####has_many :answerer_the_questions
 
 ###properties
 |property|type|description|length|not_null|default|
@@ -142,5 +143,22 @@
 |answer_time|integer|time spent for answer the question|10|true|null|
 |choice_question_number|integer|answer number answerer choose|1|true|null|
 |is_correct|boolean|is correct or not||true|false|
+|create_at|date|create_at||false|null|
+|update_at|date|create_at||false|null|
+
+
+## payments
+イベントごとにもつ決済のデータ
+
+###properties
+|property|type|description|length|not_null|default|
+|--------|----|-----------|------|--------|-------|
+|id  |int |payment id|10|true|i++|
+|event_id|integer|foreign key of event table|10|true|null|
+|date|date|date payment has finished||false|null|
+|limit_date|date|limit date of payment||true|null|
+|amount|integer|payment amount|10|false|null|
+|additional_amount|integer|additional amount of payment|10|true|null|
+|is_delete|boolean|for logical delete||true|false|
 |create_at|date|create_at||false|null|
 |update_at|date|create_at||false|null|
