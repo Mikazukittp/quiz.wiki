@@ -91,7 +91,7 @@
 |question_id|integer|foreign key of question table|10|true|null|
 |sentence|string|sentence of answer|200|true|""|
 |correct_flag|boolean|is correct or not||true|false|
-|choise_number|integer|number of display order|1|true|null|
+|choice_number|integer|number of display order|1|true|null|
 |answered_times|integer|times the answer was sellected|3|true|null|
 |image_url|string|url of answer image|1000|false|""|
 |thumbnail_image_url|string|url of answer thumbnail image|1000|false|""|
