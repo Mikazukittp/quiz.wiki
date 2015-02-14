@@ -107,7 +107,7 @@
 |property|type|description|length|not_null|default|
 |--------|----|-----------|------|--------|-------|
 |id  |int |course id|10|true|i++|
-|name|integer|name of course|10|true|null|
+|name|string|name of course|10|true|""|
 |max_answerer|integer|limit number of answerers|5|true|null|
 |max_question|integer|limit number of questions|5|true|null|
 |price|integer|price of course|10|true|null|
