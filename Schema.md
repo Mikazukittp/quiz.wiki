@@ -94,7 +94,7 @@
 |choise_number|integer|number of display order|1|true|null|
 |answered_times|integer|times the answer was sellected|3|true|null|
 |image_url|string|url of answer image|1000|false|null|
-|thumbnail_image_url|url of answer thumbnail image|1000|false|null|
+|thumbnail_image_url|string|url of answer thumbnail image|1000|false|null|
 |is_delete|boolean|for logical delete||true|false|
 |create_at|date|create_at||false|null|
 |update_at|date|create_at||false|null|
