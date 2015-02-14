@@ -11,17 +11,17 @@
 |property|type|description|length|not_null|default|
 |--------|----|-----------|------|--------|-------|
 |id  |int |user id|10|true|i++|
-|name|string|user name|50|true|null|
-|email|string|user email|50|true|null|
-|encrypted_password|string|encrypted password|1000|true|null|
-|reset_password_token|string|token when user reset password|1000|false|null|
+|name|string|user name|50|true|""|
+|email|string|user email|50|true|""|
+|encrypted_password|string|encrypted password|1000|true|""|
+|reset_password_token|string|token when user reset password|1000|false|""|
 |reset_password_sent_at|date|date of reset password sent||false|null|
 |remember_created_at|date|unknown||false|null|
 |sign_in_count|integer|count of sign in|5|true|0|
 |current_sign_in_at|date|current_sign_in_at||false|null|
 |last_sign_in_at|date|current_sign_in_at||false|null|
-|current_sign_in_ip|string|current_sign_in_ip||false|null|
-|last_sign_in_ip|string|last_sign_in_ip||false|null|
+|current_sign_in_ip|string|current_sign_in_ip||false|""|
+|last_sign_in_ip|string|last_sign_in_ip||false|""|
 |is_delete|boolean|for logical delete||true|false|
 |create_at|date|create_at||false|null|
 |update_at|date|create_at||false|null|
@@ -38,13 +38,13 @@
 |property|type|description|length|not_null|default|
 |--------|----|-----------|------|--------|-------|
 |id  |int |event id |10|true|i++|
-|name|string|event name|50|true|null|
+|name|string|event name|50|true|""|
 |admin_user_id|integer|foreign key of admin user table|10|true|null|
 |event_date|date|date event will be held||true|null|
 |limit_date|date|limit date admin user can use service||true|null|
 |course_id|integer|foreign key of course table|10|true|null|
 |time_limit|integer|limit time for answer|5|true|60|
-|url|string|url answerer access |1000|true|null|
+|url|string|url answerer access |1000|true|""|
 |is_delete|boolean|for logical delete||true|false|
 |create_at|date|create_at||false|null|
 |update_at|date|create_at||false|null|
@@ -63,7 +63,7 @@
 |id  |int |question id|10|true|i++|
 |event_id|integer|foreign key of event table|10|true|null|
 |question number|integer|number of question|5|true|1|
-|sentence|string|sentence of question|200|true|null|
+|sentence|string|sentence of question|200|true|""|
 |points|integer|points of the question|5|true|1|
 |type_id|integer|foreign key of question type table|10|true|null|
 |is_delete|boolean|for logical delete||true|false|
@@ -77,7 +77,7 @@
 |property|type|description|length|not_null|default|
 |--------|----|-----------|------|--------|-------|
 |id  |int |question type id |10|true|i++|
-|name|string|name of question type|100|true|null|
+|name|string|name of question type|100|true|""|
 |create_at|date|create_at||false|null|
 |update_at|date|create_at||false|null|
 
@@ -89,12 +89,12 @@
 |--------|----|-----------|------|--------|-------|
 |id  |int |four answers id |10|true|i++|
 |question_id|integer|foreign key of question table|10|true|null|
-|sentence|string|sentence of answer|200|true|null|
+|sentence|string|sentence of answer|200|true|""|
 |correct_flag|boolean|is correct or not||true|false|
 |choise_number|integer|number of display order|1|true|null|
 |answered_times|integer|times the answer was sellected|3|true|null|
-|image_url|string|url of answer image|1000|false|null|
-|thumbnail_image_url|string|url of answer thumbnail image|1000|false|null|
+|image_url|string|url of answer image|1000|false|""|
+|thumbnail_image_url|string|url of answer thumbnail image|1000|false|""|
 |is_delete|boolean|for logical delete||true|false|
 |create_at|date|create_at||false|null|
 |update_at|date|create_at||false|null|
@@ -122,8 +122,8 @@
 |property|type|description|length|not_null|default|
 |--------|----|-----------|------|--------|-------|
 |id|int |answerer id|10|true|i++|
-|event_id|foreign key of event table|10|true|null|
-|name|integer|name of answerer|10|true|null|
+|event_id|integer|foreign key of event table|10|true|null|
+|name|string|name of answerer|10|true|""|
 |total_points|integer|total points for each user|10|true|null|
 |total_times_answer_correctly|integer|total times answer correctly|10|true|null|
 |total_answer_time|integer|total time spent for answer|10|true|null|
@@ -138,8 +138,8 @@
 |property|type|description|length|not_null|default|
 |--------|----|-----------|------|--------|-------|
 |id|int |question answerer id|10|true|i++|
-|question_id|foreign key of question table|10|true|null|
-|answerer_id|foreign key of answer user table|10|true|null|
+|question_id|integer|foreign key of question table|10|true|null|
+|answerer_id|integer|foreign key of answer user table|10|true|null|
 |answer_time|integer|time spent for answer the question|10|true|null|
 |choice_question_number|integer|answer number answerer choose|1|true|null|
 |is_correct|boolean|is correct or not||true|false|
