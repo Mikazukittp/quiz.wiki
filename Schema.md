@@ -31,7 +31,7 @@
 
 ###relationship
 #####has_many :questions
-#####has_many :answer_users
+#####has_many :answerers
 #####has_many  :payments
 
 ###properties
@@ -139,7 +139,7 @@
 |--------|----|-----------|------|--------|-------|
 |id|int |question answerer id|10|true|i++|
 |question_id|foreign key of question table|10|true|null|
-|answer_user_id|foreign key of answer user table|10|true|null|
+|answerer_id|foreign key of answer user table|10|true|null|
 |answer_time|integer|time spent for answer the question|10|true|null|
 |choice_question_number|integer|answer number answerer choose|1|true|null|
 |is_correct|boolean|is correct or not||true|false|
