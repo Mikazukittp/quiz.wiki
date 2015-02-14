@@ -22,6 +22,13 @@
 |last_sign_in_at|date|current_sign_in_at||false|null|
 |current_sign_in_ip|string|current_sign_in_ip||false|""|
 |last_sign_in_ip|string|last_sign_in_ip||false|""|
+|confirmation_token|string|token for confirmation||false|""|
+|confirmed_at|date|date of confirmation||false|""|
+|confirmation_sent_at|date|date of confirmation mail has send||false|""|
+|unconfirmed_email|string|for email change||false|""|
+|failed_attempts|integer|failed times||true|""|
+|unlock_token|string|token for unlock||false|""|
+|locked_at|date|date account locked||false|""|
 |is_delete|boolean|for logical delete||true|false|
 |create_at|date|create_at||false|null|
 |update_at|date|create_at||false|null|
