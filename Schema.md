@@ -62,7 +62,7 @@
 |--------|----|-----------|------|--------|-------|
 |id  |int |question id|10|true|i++|
 |event_id|integer|foreign key of event table|10|true|null|
-|question number|integer|number of question|5|true|1|
+|question_number|integer|number of question|5|true|1|
 |sentence|string|sentence of question|200|true|""|
 |points|integer|points of the question|5|true|1|
 |type_id|integer|foreign key of question type table|10|true|null|
